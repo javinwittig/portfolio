@@ -1,30 +1,38 @@
-export const EN = {
-  nav: 'Navigation', navExo: 'Exoplanets', navGeheim: 'Secret',
-  intro: 'Two projects on the workbench. You may look at one of them.',
-  hinweis: 'Move your mouse: you’re holding the lamp.', hinweisTouch: 'Drag your finger: you’re holding the lamp.',
-  zettel: 'Job ticket', fuerStardance: 'For Stardance', fuerJufo: 'For Jugend forscht',
-  exoTitel: 'Which exoplanets could be habitable?',
-  exoText: 'A random forest looks for habitable worlds without knowing their radius or insolation. It only sees seven other values about star and planet, such as orbital period, mass and star temperature.',
-  lDaten: 'Data', vDaten: 'NASA archive, 5,715 planets',
-  lTest: 'Test', vTest: '1,715 planets, 10 of them habitable',
-  lGefunden: 'Found', vGefunden: '8 of 10, plus 17 false alarms', lWerkzeug: 'Tools',
-  exoModell: 'The ten balls on the model are those ten planets, sized by radius and sorted from the inside out by insolation. Two are unpainted: the model missed them.',
-  exoLabel: '“Habitable” here means 0.25 to 1.5 times the insolation of Earth and 0.5 to 1.6 Earth radii.',
-  linkSeite: 'See the project site', linkCode: 'Code on GitHub', linkStardance: 'What is Stardance?',
-  gTitel: 'Secret.', gText: 'This project is still in Jugend forscht, a German science competition for young people. Until that’s over, the cloth stays on.',
-  lTitel: 'Title', lThema: 'Topic', geschwaerzt: 'redacted', lFrei: 'Release', vFrei: 'after the competition',
-  lupfen: 'Lift the cloth', endeTitel: 'There’s more on GitHub.',
-  antworten: ['Nice try.', 'Now the fuse has blown too.', 'After the competition. Promise.'],
-  schild: (p) => [`${p.r.toLocaleString('en')} Earth radii`, `${p.s.toLocaleString('en')} × Earth’s insolation`, p.ok ? `Model: ${p.p} % habitable, found` : `Model: ${p.p} % habitable, missed`],
-  titel: 'Javin Wittig – Workbench',
+// Alle Texte der 3D-Szene, Deutsch und Englisch. Der Lebenslauf weiter unten steht in index.html.
+const G = 'https://github.com/javinwittig/';
+export const LISTE = ['kajak', 'sap', 'ekg', 'planet', 'schlaeger', 'hubschrauber', 'koffer', 'biber', 'hackpad', 'rakete', 'arm', 'kiste'];
+
+export const TEXTE = {
+  de: {
+    kajak: { kurz: 'Kanuslalom', titel: 'Kanuslalom', text: ['Ich fahre Kanuslalom als Leistungssport bei den Ulmer Paddlern. Eine Stange berühren kostet zwei Sekunden, ein Tor auslassen fünfzig.'], daten: [['Verein', 'Ulmer Paddler'], ['Boot', 'Kajak, babyblau']] },
+    sap: { kurz: 'SAP', titel: '1. Platz im Praktikum', text: ['Eine Woche war ich im August 2026 bei SAP in Dresden. Dort habe ich FinanzUhu gebaut, einen persönlichen Finanzmanager. Am Ende gab es dafür den 1. Platz.'], daten: [['Wann', '10. bis 14. August 2026'], ['Gebaut mit', 'OpenUI5'], ['Kann', 'Einnahmen, Ausgaben, Diagramme']], links: [['Code von FinanzUhu', G + 'FinanzUhu']], klein: 'Das Logo ist eine Marke der SAP SE.' },
+    ekg: { kurz: 'Arztpraxis', titel: 'Einmal pro Woche in der Praxis', text: ['Zwei Ferienpraktika habe ich in einer Arztpraxis in Neu-Ulm gemacht, erst im Labor, dann bei den Untersuchungen.', 'Seit November 2026 helfe ich dort einmal pro Woche freiwillig in der Nachmittagssprechstunde mit.'], daten: [['Gelernt', 'EKG, Lungenfunktion, Blutdruck'], ['Praktika', 'November 2025 und 2026']] },
+    planet: { kurz: 'Exoplaneten', titel: 'Welche Planeten könnten bewohnbar sein?', text: ['Mein Projekt für die Stardance Challenge von Hack Club. Ein Random Forest sucht bewohnbare Planeten, ohne ihren Radius und ihre Einstrahlung zu kennen. Er sieht nur sieben andere Werte zu Stern und Planet.'], grafik: 'Die zehn bewohnbaren Planeten im Test, groß nach Radius. Acht hat das Modell gefunden, zwei übersehen.', daten: [['Daten', 'NASA-Archiv, 5.715 Planeten'], ['Test', '1.715 Planeten, 10 bewohnbar'], ['Ergebnis', '8 gefunden, 17 Fehlalarme']], links: [['Projektseite', 'https://javinwittig.github.io/exoplanet-habitability/'], ['Code', G + 'Nasa_Exoplanet'], ['Was ist Stardance?', 'https://stardance.hackclub.com/home']] },
+    schlaeger: { kurz: 'Tischtennis', titel: 'Tischtennis', text: ['Beim TSV Pfuhl spiele ich in der Mannschaft. Die Bälle hier darfst du mit der Hand anstupsen.'], daten: [['Verein', 'TSV Pfuhl']] },
+    hubschrauber: { kurz: 'Hubschrauber', titel: 'Mit Lötkolben angefangen', text: ['2023 habe ich im Ferienprogramm von ZwickRoell löten gelernt und selbst einen Hubschrauber gebaut.'], daten: [['Wo', 'ZwickRoell, Ferienprogramm'], ['Wann', '31. Juli bis 4. August 2023']], klein: 'Das Modell hier ist frei nachgebaut.' },
+    koffer: { kurz: 'Reisen', titel: 'Reisen', text: ['Ich bin gern unterwegs. Jede Reise bekommt hier einen Aufkleber.'], kleber: [['taiwan', 'Taiwan'], ['indien', 'Indien'], ['paris', 'Paris, Olympia 2024'], ['warschau', 'Warschau, Silvester'], ['krakau', 'Krakau, Silvester']] },
+    biber: { kurz: 'Informatik-Biber', titel: '1. Preis beim Informatik-Biber', text: ['Der Biber ist ein bundesweiter Informatikwettbewerb für Schülerinnen und Schüler. 2025 habe ich dort einen 1. Preis geholt.'], daten: [['Jahr', '2025']] },
+    hackpad: { kurz: 'Hackpad', titel: 'Neun Tasten, alles selbst gebaut', text: ['Ein eigenes Tastenfeld mit kleinem Display. Die Platine habe ich in KiCad gezeichnet, das Gehäuse in Fusion 360.'], daten: [['Gehirn', 'Seeed Studio XIAO'], ['Firmware', 'KMK, in Python'], ['Tasten', '3 × 3, jede mit eigener Diode']], links: [['Code und Platine', G + 'Hackpad']] },
+    rakete: { kurz: 'Artemis II', titel: 'Artemis II in Blender', text: ['Diese Rakete habe ich selbst in Blender gebaut. Aus dem Modell sind eine 3D-Szene vom Start und ein Spiel geworden, in dem du sie durch ein Asteroidenfeld steuerst.'], daten: [['Gebaut mit', 'Blender, Three.js']], links: [['Spielen', 'https://javinwittig.github.io/Artemis-2-game/'], ['Start in 3D', 'https://javinwittig.github.io/artemis-2-launch-3d/'], ['Code', G + 'artemis-2-launch-3d']] },
+    arm: { kurz: 'Der Arm', titel: 'Das hier ist Hand Nr. 2', text: ['Hand Nr. 1 ist aus Papier und steht auf zwei Servos. Eine Kamera erkennt meine Hand, ein Raspberry Pi dreht die Papierhand mit.', 'Dieser Arm macht dasselbe mit deiner Maus.'], daten: [['Erkennung', 'MediaPipe'], ['Hardware', 'Raspberry Pi, Kamera, zwei Servos']], links: [['Video von Hand Nr. 1', 'https://youtu.be/mH6msHrnt10'], ['Code', G + 'hand_tracker']] },
+    kiste: { kurz: 'Geheim', titel: 'Geheim', text: ['Ich mache bei Jugend forscht mit. Worum es geht, verrate ich erst, wenn der Wettbewerb vorbei ist.'], knopf: 'Trotzdem öffnen', antworten: ['Nein.', 'Der Arm hat klare Anweisungen.', 'Auch nicht mit Bitte.', 'Du bist hartnäckig. Trotzdem nein.'] },
+    ui: { hinweis: 'Klick auf etwas, dann fängt der Arm es auf.', hinweisTouch: 'Tipp auf etwas, dann fängt der Arm es auf.', fertig: 'Du hast alles aufgefangen. Der Arm sagt danke.', schliessen: 'Loslassen', tonAn: 'Ton: an', tonAus: 'Ton: aus', laden: 'Der Arm fährt hoch', titel: 'Javin Wittig', display: ['Hallo!', 'Ich bin', 'ein Hackpad.', 'Drück mich!'] },
+  },
+  en: {
+    kajak: { kurz: 'Canoe slalom', titel: 'Canoe slalom', text: ['I race canoe slalom with Ulmer Paddler. Touching a pole costs two seconds, missing a gate costs fifty.'], daten: [['Club', 'Ulmer Paddler'], ['Boat', 'Kayak, baby blue']] },
+    sap: { kurz: 'SAP', titel: 'First place at my internship', text: ['In August 2026 I spent a week at SAP in Dresden. I built FinanzUhu there, a personal finance manager. It won first place.'], daten: [['When', '10 to 14 August 2026'], ['Built with', 'OpenUI5'], ['Does', 'income, expenses, charts']], links: [['FinanzUhu code', G + 'FinanzUhu']], klein: 'The logo is a trademark of SAP SE.' },
+    ekg: { kurz: 'Doctor’s office', titel: 'Once a week at the doctor’s office', text: ['I did two holiday internships at a doctor’s office in Neu-Ulm, first in the lab, then helping with examinations.', 'Since November 2026 I’ve been volunteering there once a week during afternoon consultations.'], daten: [['Learned', 'ECG, lung function, blood pressure'], ['Internships', 'November 2025 and 2026']] },
+    planet: { kurz: 'Exoplanets', titel: 'Which planets could be habitable?', text: ['My project for Hack Club’s Stardance Challenge. A random forest looks for habitable planets without knowing their radius or insolation. It only sees seven other values about star and planet.'], grafik: 'The ten habitable planets in the test set, sized by radius. The model found eight and missed two.', daten: [['Data', 'NASA archive, 5,715 planets'], ['Test', '1,715 planets, 10 habitable'], ['Result', '8 found, 17 false alarms']], links: [['Project site', 'https://javinwittig.github.io/exoplanet-habitability/'], ['Code', G + 'Nasa_Exoplanet'], ['What is Stardance?', 'https://stardance.hackclub.com/home']] },
+    schlaeger: { kurz: 'Table tennis', titel: 'Table tennis', text: ['I play on a team at TSV Pfuhl. You can nudge the balls here with the hand.'], daten: [['Club', 'TSV Pfuhl']] },
+    hubschrauber: { kurz: 'Helicopter', titel: 'It started with a soldering iron', text: ['In 2023 I learned to solder in ZwickRoell’s holiday programme and built a helicopter myself.'], daten: [['Where', 'ZwickRoell, holiday programme'], ['When', '31 July to 4 August 2023']], klein: 'This model is a free interpretation.' },
+    koffer: { kurz: 'Travel', titel: 'Travel', text: ['I love being on the road. Every trip gets a sticker.'], kleber: [['taiwan', 'Taiwan'], ['indien', 'India'], ['paris', 'Paris, 2024 Olympics'], ['warschau', 'Warsaw, New Year’s Eve'], ['krakau', 'Kraków, New Year’s Eve']] },
+    biber: { kurz: 'Informatics Beaver', titel: 'First prize at the Informatics Beaver', text: ['The Biber is a nationwide computer science contest for school students in Germany. In 2025 I won a first prize.'], daten: [['Year', '2025']] },
+    hackpad: { kurz: 'Hackpad', titel: 'Nine keys, built from scratch', text: ['My own macropad with a small display. I drew the circuit board in KiCad and the case in Fusion 360.'], daten: [['Brain', 'Seeed Studio XIAO'], ['Firmware', 'KMK, in Python'], ['Keys', '3 × 3, each with its own diode']], links: [['Code and board', G + 'Hackpad']] },
+    rakete: { kurz: 'Artemis II', titel: 'Artemis II in Blender', text: ['I built this rocket myself in Blender. The model turned into a 3D launch scene and a game where you steer it through an asteroid field.'], daten: [['Built with', 'Blender, Three.js']], links: [['Play', 'https://javinwittig.github.io/Artemis-2-game/'], ['Launch in 3D', 'https://javinwittig.github.io/artemis-2-launch-3d/'], ['Code', G + 'artemis-2-launch-3d']] },
+    arm: { kurz: 'The arm', titel: 'This is hand no. 2', text: ['Hand no. 1 is made of paper and sits on two servos. A camera tracks my hand and a Raspberry Pi turns the paper one with it.', 'This arm does the same with your mouse.'], daten: [['Tracking', 'MediaPipe'], ['Hardware', 'Raspberry Pi, camera, two servos']], links: [['Video of hand no. 1', 'https://youtu.be/mH6msHrnt10'], ['Code', G + 'hand_tracker']] },
+    kiste: { kurz: 'Secret', titel: 'Secret', text: ['I’m taking part in Jugend forscht, Germany’s science competition for young people. I’ll only tell you what it’s about once the competition is over.'], knopf: 'Open it anyway', antworten: ['No.', 'The arm has clear instructions.', 'Not even if you say please.', 'You’re persistent. Still no.'] },
+    ui: { hinweis: 'Click something and the arm will catch it.', hinweisTouch: 'Tap something and the arm will catch it.', fertig: 'You’ve caught everything. The arm says thanks.', schliessen: 'Let go', tonAn: 'Sound: on', tonAus: 'Sound: off', laden: 'The arm is booting', titel: 'Javin Wittig', display: ['Hello!', 'I am', 'a Hackpad.', 'Press me!'] },
+  },
 };
-export const DE = {
-  hinweisTouch: 'Zieh mit dem Finger: Du hältst die Lampe.',
-  antworten: ['Netter Versuch.', 'Jetzt ist auch noch die Sicherung raus.', 'Nach dem Wettbewerb. Versprochen.'],
-  schild: (p) => [`${p.r.toLocaleString('de')} Erdradien`, `${p.s.toLocaleString('de')} × Einstrahlung der Erde`, p.ok ? `Modell: ${p.p} % bewohnbar, gefunden` : `Modell: ${p.p} % bewohnbar, übersehen`],
-  titel: 'Javin Wittig – Werkbank',
-};
-// Werte aus planets.json (Testdaten im Repo Nasa_Exoplanet), Reihenfolge wie im Modell von innen nach außen
-export const PLANETEN = [
-  { r: 1.458, s: 1.44, p: 34, ok: 1 }, { r: 1.12, s: 1.4, p: 68, ok: 1 }, { r: 1.29, s: 1.2, p: 40, ok: 1 }, { r: 1.6, s: .81, p: 3, ok: 0 }, { r: 1.06, s: .75, p: 26, ok: 1 },
-  { r: 1.03, s: .67, p: 99, ok: 1 }, { r: 1.55, s: .67, p: 7, ok: 0 }, { r: 1.16, s: .6, p: 98, ok: 1 }, { r: 1.045, s: .373, p: 100, ok: 1 }, { r: 1.17, s: .3, p: 67, ok: 1 }];
+// Radius in Erdradien und ob das Modell den Planeten gefunden hat (Testdaten aus planets.json, sortiert nach Einstrahlung)
+export const PLANETEN = [[1.458, 1], [1.12, 1], [1.29, 1], [1.6, 0], [1.06, 1], [1.03, 1], [1.55, 0], [1.16, 1], [1.045, 1], [1.17, 1]];

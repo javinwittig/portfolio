@@ -1,91 +1,63 @@
-@font-face { font-family: Dela; src: url(../assets/schrift/dela.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Archivo; src: url(../assets/schrift/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-
-:root {
-  --dunkel: #111a18; --petrol: #24413d; --kreide: #ece9df; --tinte: #1d1b17; --rot: #b3270f;
-  --gelb: #eed68a; --rosa: #e4b3a3; --krepp: #e3dcc6;
-  --rand: clamp(16px, 4vw, 56px);
-}
+@font-face { font-family: Greifer; src: url(../assets/schrift/greifer.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root { --sand: #cfb391; --papier: #e8d8bf; --tinte: #2a1a0e; --leise: #5d442d; --hell: #f5e9d6; --glut: #e9702c; --linie: #bfa584; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; background: var(--dunkel); -webkit-text-size-adjust: 100%; }
-body { font: 400 17px/1.5 Archivo, system-ui, sans-serif; color: var(--kreide); overflow-x: hidden; -webkit-user-select: none; user-select: none; }
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid #f3c15a; outline-offset: 3px; }
-.nur-sr, #start h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.5 Greifer, 'Segoe UI', sans-serif; color: var(--tinte); background: var(--sand); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; } a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--glut); outline-offset: 3px; }
+html[lang=de] .en, html[lang=en] .de { display: none; }
+.nurleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 9; background: var(--tinte); color: var(--hell); padding: .6rem 1rem; } .sprung:focus { top: 1rem; }
 
-#buehne { position: fixed; inset: 0; background: var(--dunkel); }
-#buehne > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#poster { object-fit: cover; transition: opacity .9s .1s; }
-#szene { opacity: 0; transition: opacity .7s; }
-.bereit #szene { opacity: 1; }
-.bereit #poster { opacity: 0; }
+/* Bühne: das Landschaftsbild steht sofort da, die Szene blendet darüber ein */
+.buehne { height: 100vh; height: 100svh; min-height: 30rem; }
+.bild { position: relative; height: 100%; overflow: hidden; background: var(--sand) url(../assets/modelle/platte_klein.webp) center / auto 135.8%; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; touch-action: pan-y; }
+.da canvas { opacity: 1; }
+.kopf { position: absolute; inset: 0 0 auto; padding: 1.5rem 2rem 3.5rem; display: flex; justify-content: flex-end; pointer-events: none; background: linear-gradient(rgba(214, 187, 154, .86), rgba(214, 187, 154, .6) 45%, rgba(214, 187, 154, 0)); }
+.kopf nav { display: flex; align-items: center; line-height: 1.4; align-self: flex-start; gap: 1.7rem; white-space: nowrap; font-weight: 600; } .kopf a, .kopf button { pointer-events: auto; text-decoration: none; } .kopf a:hover, .kopf button:hover { text-decoration: underline; }
+#ton { min-width: 4.6rem; text-align: left; } .kopf nav > * { line-height: inherit; }
 
-.kopf { background: linear-gradient(rgb(9 17 15 / .72), rgb(9 17 15 / .38) 60%, transparent); position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); padding: 14px var(--rand) 26px; font-weight: 560; font-size: 16px; text-shadow: 0 1px 3px rgb(8 16 14 / .75); }
-.kopf-name { font-family: Dela, sans-serif; font-weight: 400; margin-right: auto; }
-.kopf nav { display: flex; gap: inherit; }
-.kopf a { text-decoration: none; padding: 8px 0; }
-.kopf a:hover { text-decoration: underline; }
-#sprache { font: inherit; color: var(--tinte); background: var(--krepp); border: 0; padding: 5px 10px 4px; min-width: 44px; min-height: 32px; cursor: pointer; }
-#sprache:hover { background: #fff; }
+.leiste { position: absolute; inset: auto 0 0; padding: 3.2rem 2rem 1.15rem; color: var(--hell); pointer-events: none; background: linear-gradient(rgba(34, 21, 12, 0), rgba(34, 21, 12, .62) 52%, rgba(34, 21, 12, .8)); }
+#status { min-height: 1.6em; margin-bottom: .45rem; font-weight: 500; }
+#dinge { position: relative; list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; }
+#dinge button { pointer-events: auto; padding: .25rem 0; font-weight: 600; border-bottom: 2px solid transparent; } #dinge button:hover { border-color: var(--hell); }
+#dinge .gesehen { color: #cbb393; font-weight: 400; } #dinge [aria-current=true] { border-color: var(--glut); color: #fff; font-weight: 700; }
 
-main { position: relative; z-index: 1; pointer-events: none; }
-.akt { scroll-margin-top: -42vh; min-height: 175vh; min-height: 175lvh; padding: 0 var(--rand); display: flex; }
-.akt-start { scroll-margin-top: 0; min-height: 125vh; min-height: 125lvh; }
+/* Zettel neben dem Gegenstand */
+.zettel { position: absolute; left: 0; top: 0; bottom: 0; width: min(38rem, 52vw); overflow: auto; display: flex; flex-direction: column; justify-content: safe center; align-items: flex-start; padding: 5rem 9rem 7.5rem 2rem; background: linear-gradient(90deg, rgba(218, 193, 161, .93) 58%, rgba(218, 193, 161, 0)); -webkit-mask: linear-gradient(#000 calc(100% - 12rem), transparent calc(100% - 4rem)); mask: linear-gradient(#000 calc(100% - 12rem), transparent calc(100% - 4rem)); animation: rein .5s cubic-bezier(.2, .8, .3, 1); }
+.zettel > * { width: 100%; flex: none; } .zettel button { width: auto; }
+.zettel[hidden] { display: none; }
+@keyframes rein { from { opacity: 0; } }
+.zettel h2 { font-weight: 800; font-stretch: 116%; font-size: 2.1rem; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; margin-bottom: .8rem; }
+.zettel p + p { margin-top: .7rem; }
+.zettel dl { margin-top: 1.1rem; border-top: 1px solid var(--linie); } .zettel dl div { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; padding: .42rem 0; border-bottom: 1px solid var(--linie); font-size: .9375rem; } .zettel dt { color: var(--leise); } .zettel dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.zettel .links { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-weight: 600; } .zettel .klein { margin-top: .9rem; font-size: .8125rem; color: var(--leise); }
+.zettel .zu, .zettel .oeffnen { margin-top: 1.3rem; border-radius: 3px; padding: .5rem 1rem; font-weight: 700; background: var(--tinte); color: var(--hell); } .zettel .zu:hover { background: #4a3018; } .zettel .oeffnen { background: none; color: var(--tinte); box-shadow: inset 0 0 0 2px var(--tinte); } .zettel .oeffnen:hover { background: var(--tinte); color: var(--hell); }
+.zettel .antwort { margin-top: 1.1rem; font-weight: 800; font-stretch: 112%; font-size: 1.2rem; } .zettel .antwort:empty { display: none; }
+.zettel figure { margin-top: 1.1rem; } .zettel figure svg { width: 100%; height: auto; display: block; overflow: visible; } .zettel figcaption { font-size: .875rem; color: var(--leise); margin-top: .5rem; line-height: 1.4; }
+.kleber { list-style: none; padding: 0; margin-top: 1.1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem .7rem; } .kleber li { font-size: .8125rem; line-height: 1.25; text-align: center; } .kleber img { width: 100%; height: 6rem; object-fit: contain; display: block; margin-bottom: .35rem; } .kleber li:nth-child(odd) img { rotate: -4deg; } .kleber li:nth-child(3n + 2) img { rotate: 3deg; }
 
-/* Kreppband: Beschriftung wie an der Werkbank */
-.kreppband { position: absolute; left: var(--rand); top: calc(100svh - 32px); transform: translateY(-100%); display: grid; justify-items: start; gap: 8px; }
-.krepp { background: var(--krepp); color: var(--tinte); padding: 7px 22px 6px 18px; font-weight: 600; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.3; max-width: calc(100vw - 2 * var(--rand));
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 14%, 100% 27%, calc(100% - 6px) 41%, 100% 55%, calc(100% - 4px) 70%, 100% 84%, calc(100% - 5px) 100%, 3px 100%, 0 82%, 5px 66%, 0 50%, 4px 33%, 0 17%); }
-.krepp-1 { rotate: -.7deg; }
-.krepp-2 { rotate: .5deg; font-weight: 450; }
+/* Lebenslauf */
+.cv { background: var(--papier); padding: 6rem 2rem 5rem; outline: 0; } .cv > div { max-width: 62rem; margin: 0 auto; }
+.cv h2 { font-weight: 900; font-stretch: 125%; font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1; letter-spacing: -.02em; }
+.cv h3 { font-weight: 800; font-stretch: 112%; font-size: 1.35rem; margin: 3.6rem 0 .6rem; }
+.cv article { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 11rem; gap: 0 2rem; align-items: center; min-height: 5rem; padding: .9rem 0; border-top: 1px solid var(--linie); }
+.cv .wann { color: var(--leise); align-self: start; padding-top: .1rem; } .cv article > div { align-self: start; max-width: 35rem; } .cv h4 { font-size: 1.0625rem; font-weight: 700; } .cv article img { width: 100%; height: auto; margin: -.9rem 0; }
+.github { display: inline-flex; align-items: center; gap: .45rem; } .github svg { fill: currentColor; flex: none; margin: -.3rem 0; }
+.fuss { background: var(--tinte); color: var(--hell); padding: 2.2rem 2rem 2.6rem; } .fuss p { max-width: 62rem; margin: 0 auto; }
 
-/* Laufzettel */
-.zettel { -webkit-user-select: text; user-select: text; pointer-events: auto; position: sticky; top: max(76px, calc(50vh - var(--h, 300px))); align-self: flex-start; margin: 45vh 0 40vh; width: min(440px, 100%); padding: 18px 24px 16px; color: var(--tinte);
-  background: var(--papier); box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 24px 48px -16px rgb(0 0 0 / .6), 0 3px 8px rgb(0 0 0 / .3); border-radius: 2px; }
-.zettel-gelb { --papier: var(--gelb); }
-.zettel-rosa { --papier: var(--rosa); --h: 200px; }
-.rechts { margin-left: auto; rotate: .5deg; }
-.links { margin-right: auto; rotate: -.8deg; }
-.zettel > header { display: flex; justify-content: space-between; font-size: 15px; font-stretch: 85%; font-weight: 600; padding-bottom: 8px; border-bottom: 2px solid currentColor; }
-.zettel h2 { font: 400 clamp(21px, 1.8vw, 26px)/1.18 Dela, sans-serif; margin: 14px 0 9px; hyphens: manual; }
-.zettel p { text-wrap: pretty; line-height: 1.45; font-size: 16px; }
-.zettel dl { margin: 14px 0; border-top: 1px solid rgb(29 27 23 / .55); }
-.zettel dl div { display: grid; grid-template-columns: 92px 1fr; border-bottom: 1px solid rgb(29 27 23 / .55); }
-.zettel dt { font-stretch: 80%; font-size: 15px; padding: 6px 0 5px; border-right: 1px solid rgb(29 27 23 / .55); }
-.zettel dd { font-weight: 620; font-size: 15.5px; padding: 6px 0 5px 12px; font-variant-numeric: tabular-nums; }
-.zettel .klein { font-size: 14.5px; line-height: 1.4; margin-top: 7px; }
-.zettel footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 14px -24px 0; padding: 12px 24px 0; border-top: 2px dashed rgb(29 27 23 / .4); font-weight: 620; font-size: 16px; }
-.zettel footer a { padding: 4px 0; }
-.balken { display: inline-block; width: min(var(--b), 100%); height: 1.05em; background: var(--tinte); vertical-align: -.17em; }
-#lupfen { font: inherit; color: #fff6ea; background: var(--rot); border: 0; padding: 10px 18px 9px; cursor: pointer; }
-#lupfen:hover { background: #8f1d0a; }
-#lupfen:active { translate: 0 1px; }
-#antwort { min-height: 1.5em; }
+/* ohne WebGL: das Landschaftsbild bleibt stehen */
+.ohne canvas, .ohne #ton { display: none; }
 
-.akt-ende { min-height: 100vh; min-height: 100lvh; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(28px, 7vh, 72px); }
-.akt-ende > * { pointer-events: auto; align-self: flex-start; }
-.akt-ende h2 { font: 400 clamp(20px, 2vw, 26px)/1.2 Dela, sans-serif; margin-bottom: 8px; }
-.gross { font: 400 clamp(23px, 5.4vw, 78px)/1.1 Dela, sans-serif; text-decoration-thickness: .05em; text-underline-offset: .14em; }
-.gross:hover { color: #f3c15a; text-decoration-thickness: .09em; }
-
-#schild { position: fixed; z-index: 2; left: 0; top: 0; pointer-events: none; background: var(--krepp); color: var(--tinte); padding: 7px 14px 6px; font-size: 14.5px; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 6px 16px rgb(0 0 0 / .4); }
-#schild span { display: block; }
-#schild span:last-child { font-weight: 650; }
-
-@media (max-width: 760px) {
-  .kopf { gap: 14px; font-size: 15px; }
-  .kopf-name { font-size: 14px; }
-  .akt { scroll-margin-top: -34vh; }
-  .zettel { position: relative; top: auto; margin: 86vh auto 40vh; padding: 16px 18px 14px; }
-  .zettel footer { margin-inline: -18px; padding-inline: 18px; }
-  .akt { min-height: 0; }
-  .akt-start { min-height: 100lvh; }
-  .akt-ende { min-height: 100lvh; scroll-margin-top: 0; }
+@media (max-width: 46rem), (max-aspect-ratio: 19/20) {
+  .bild { background-size: auto 105.7%; } .kopf { padding: .9rem 1.1rem 2.5rem; } .kopf nav { flex: 1; gap: .8rem; justify-content: space-between; font-size: .9375rem; } #ton { min-width: 4.2rem; }
+  .leiste { padding: 2.6rem 1.1rem .8rem; } #status { margin-bottom: .2rem; } #dinge { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1.1rem; padding: 0 1.1rem; gap: 1.3rem; white-space: nowrap; pointer-events: auto; } #dinge::-webkit-scrollbar { display: none; } #dinge button { padding: .55rem 0; }
+  .zeigt #status { display: none; }
+  .zettel { top: auto; bottom: 0; width: 100%; height: 56%; justify-content: flex-start; padding: 2.6rem 1.1rem 4.6rem; background: linear-gradient(rgba(218, 193, 161, 0), rgba(218, 193, 161, .93) 2.4rem); -webkit-mask: linear-gradient(#000 calc(100% - 5.5rem), transparent calc(100% - 3.4rem)); mask: linear-gradient(#000 calc(100% - 5.5rem), transparent calc(100% - 3.4rem)); } .zettel h2 { font-size: 1.5rem; margin-bottom: .6rem; } .kleber img { height: 4.4rem; }
+  .cv { padding: 3.5rem 1.1rem 3rem; } .cv article { grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 0 1rem; } .cv .wann { grid-column: 1 / -1; font-size: .9375rem; } .cv article > div:last-child { grid-column: 1 / -1; } .cv article img { margin: 0; } .fuss { padding: 1.8rem 1.1rem; }
 }
-@media (max-width: 400px) { .kopf-name { display: none; } .kopf nav { margin-right: auto; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #poster, #szene { transition: none; } }
-
-/* Ohne WebGL: Standbild und normaler Seitenfluss */
-.ohne3d #lupfen { display: none; }
-.ohne3d #hinweis { display: none; }
+@media (max-width: 23rem) { .github span { display: none; } }
+@media (max-height: 38rem) and (min-aspect-ratio: 1/1) { .zettel { padding-top: 1rem; } .zettel h2 { font-size: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .zettel { animation: none; } canvas { transition: none; } }

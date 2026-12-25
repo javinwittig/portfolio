@@ -1,4 +1,4 @@
-"""Werkzeugkasten: Formen und prozedurale Materialien für die Werkstatt-Szene."""
+"""Werkzeugkasten: Formen und prozedurale Materialien."""
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
 

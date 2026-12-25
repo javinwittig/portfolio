@@ -1,51 +1,39 @@
-import { EN, DE, PLANETEN } from './texte.js';
-const $ = (s) => document.querySelector(s);
-const touch = matchMedia('(hover: none)').matches;
+import { TEXTE, LISTE, PLANETEN } from './texte.js';
+import { ton } from './ton.js';
+const $ = (s) => document.querySelector(s), html = document.documentElement, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, grob = matchMedia('(pointer: coarse)').matches;
+const zettel = $('#zettel'), status = $('#status'), liste = $('#dinge'), gesehen = new Set(); let welt = null, offen = null, antwort = 0, spr = 'de', meldung = 'laden', wert = 0, merk;
+try { spr = localStorage.sprache || (navigator.language?.startsWith('de') ? 'de' : 'en'); } catch {}
+const T = () => TEXTE[spr], esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-// ---------- Sprache: Deutsch steht im HTML, Englisch kommt aus texte.js
-for (const el of document.querySelectorAll('[data-t]')) DE[el.dataset.t] = el.textContent;
-DE.nav = 'Navigation';
-let T = DE;
-const merken = { get() { try { return localStorage.sprache; } catch { return null; } }, set(v) { try { localStorage.sprache = v; } catch { /* privat */ } } };
-function sprache(l) {
-  T = l === 'en' ? EN : DE;
-  document.documentElement.lang = l;
-  document.title = T.titel;
-  for (const el of document.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
-  for (const el of document.querySelectorAll('[data-t-label]')) el.setAttribute('aria-label', T[el.dataset.tLabel]);
-  if (touch) $('#hinweis').textContent = T.hinweisTouch;
-  const b = $('#sprache'), en = l === 'en';
-  b.textContent = en ? 'DE' : 'EN'; b.lang = en ? 'de' : 'en';
-  b.setAttribute('aria-label', en ? 'Auf Deutsch umschalten' : 'Switch to English');
-  $('#antwort').textContent = '';
+function zeigeStatus() { const u = T().ui; status.textContent = { laden: `${u.laden} … ${Math.round(wert * 100)} %`, hinweis: grob ? u.hinweisTouch : u.hinweis, fertig: u.fertig, leer: '' }[meldung]; }
+function sage(m, w = 0, dauer = 0) { meldung = m; wert = w; zeigeStatus(); clearTimeout(merk); if (dauer) merk = setTimeout(() => sage(gesehen.size > 2 ? 'leer' : 'hinweis'), dauer); }
+
+function grafik() {     // die zehn bewohnbaren Planeten des Tests, zwei wurden übersehen
+  let x = 0; const teile = PLANETEN.map(([r, ok]) => { const R = r * 12.5, cx = x + R; x += R * 2 + 5.5; return `<circle cx="${cx.toFixed(1)}" cy="21" r="${(ok ? R : R - 1).toFixed(1)}" ${ok ? 'fill="#2a1a0e"' : 'fill="none" stroke="#2a1a0e" stroke-width="2" stroke-dasharray="4 3"'}/>`; }); return `<svg viewBox="0 0 ${(x - 5.5).toFixed(0)} 42" role="img" aria-label="${esc(T().planet.grafik)}">${teile.join('')}</svg>`;
 }
-sprache(merken.get() || ((navigator.language || 'de').startsWith('de') ? 'de' : 'en'));
-$('#sprache').addEventListener('click', () => { const l = T === DE ? 'en' : 'de'; merken.set(l); sprache(l); });
-
-// ---------- Schild an den Planeten
-const schild = $('#schild');
-let aktiv = -1;
-function zeigSchild(i, x, y) {
-  if (i < 0) { schild.hidden = true; aktiv = -1; return; }
-  if (i !== aktiv) { schild.replaceChildren(...T.schild(PLANETEN[i]).map((t) => Object.assign(document.createElement('span'), { textContent: t }))); aktiv = i; schild.hidden = false; }
-  const w = schild.offsetWidth;
-  schild.style.transform = `translate(${Math.round(Math.min(innerWidth - w - 12, Math.max(12, x - w / 2)))}px, ${Math.round(y)}px)`;
+function fuelle(n) {
+  const t = T()[n], u = T().ui; let h = `<h2>${esc(t.titel)}</h2>` + t.text.map((p) => `<p>${esc(p)}</p>`).join('');
+  if (t.kleber) h += `<ul class="kleber">${t.kleber.map(([b, s]) => `<li><img src="assets/bilder/${b}.webp" alt="">${esc(s)}</li>`).join('')}</ul>`; if (t.grafik) h += `<figure>${grafik()}<figcaption>${esc(t.grafik)}</figcaption></figure>`;
+  if (t.daten) h += `<dl>${t.daten.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`; if (t.links) h += `<p class="links">${t.links.map(([a, b]) => `<a href="${b}">${esc(a)}</a>`).join('')}</p>`; if (t.klein) h += `<p class="klein">${esc(t.klein)}</p>`; if (t.knopf) h += `<p class="antwort">${antwort ? esc(t.antworten[(antwort - 1) % t.antworten.length]) : ''}</p><button type="button" class="oeffnen">${esc(t.knopf)}</button>`;
+  zettel.innerHTML = h + `<button type="button" class="zu">${esc(u.schliessen)}</button>`;
 }
-
-// ---------- Tuch
-let versuche = 0, werkstatt = null;
-function versuch() {
-  $('#antwort').textContent = '';
-  const t = T.antworten[Math.min(versuche++, T.antworten.length - 1)];
-  setTimeout(() => { $('#antwort').textContent = t; }, werkstatt ? 900 : 0);
+function auf(n) { offen = n; $('#buehne').classList.add('zeigt'); antwort = 0; gesehen.add(n); fuelle(n); zettel.hidden = true; void zettel.offsetWidth; zettel.hidden = false; zettel.scrollTop = 0; if (meldung === 'hinweis') sage('leer'); knoepfe(); }
+function zu() { offen = null; $('#buehne').classList.remove('zeigt'); zettel.hidden = true; knoepfe(); }
+function knoepfe() { for (const b of liste.querySelectorAll('button')) { const n = b.dataset.n; b.classList.toggle('gesehen', gesehen.has(n) && n !== offen); if (n === offen) { b.setAttribute('aria-current', 'true'); liste.scrollTo({ left: b.offsetLeft - liste.clientWidth / 2 + b.offsetWidth / 2, behavior: ruhig ? 'auto' : 'smooth' }); } else b.removeAttribute('aria-current'); } }
+function sprache(s) {
+  spr = s; html.lang = s; try { localStorage.sprache = s; } catch {} const u = T().ui; $('#sprache').textContent = s === 'de' ? 'English' : 'Deutsch'; $('#sprache').lang = s === 'de' ? 'en' : 'de'; tonKnopf();
+  liste.innerHTML = LISTE.map((n) => `<li><button type="button" data-n="${n}">${esc(T()[n].kurz)}</button></li>`).join(''); knoepfe(); zeigeStatus(); if (offen) fuelle(offen);
 }
-$('#lupfen').addEventListener('click', () => { if (werkstatt && !werkstatt.lupfen()) return; versuch(); });
+function tonKnopf() { const u = T().ui; $('#ton').textContent = ton.an ? u.tonAn : u.tonAus; $('#ton').setAttribute('aria-pressed', ton.an); $('#ton').title = 'M'; }
 
-// ---------- 3D starten; ohne WebGL bleibt das gerenderte Bild stehen
-const kann = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-if (kann) {
-  import('./werkstatt.js')
-    .then((m) => m.starte({ canvas: $('#szene'), zeigSchild, versuch, ruhig: matchMedia('(prefers-reduced-motion: reduce)') }))
-    .then((w) => { werkstatt = w; document.body.classList.add('bereit'); window.__werkstatt = w; })
-    .catch((e) => { console.error('3D-Szene konnte nicht starten:', e); document.body.classList.add('ohne3d'); });
-} else document.body.classList.add('ohne3d');
+$('#sprache').onclick = () => sprache(spr === 'de' ? 'en' : 'de'); $('#ton').onclick = () => { ton.schalten(); tonKnopf(); };
+liste.onclick = (e) => { const n = e.target.dataset.n; if (!n) return; if (welt) { if (offen === n) return; welt.greif(n); } else auf(n); };
+zettel.onclick = (e) => { if (e.target.closest('.zu')) { welt?.zu(); zu(); } else if (e.target.closest('.oeffnen')) { antwort++; const a = T().kiste.antworten; zettel.querySelector('.antwort').textContent = a[(antwort - 1) % a.length]; welt?.nein(); } };
+addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && offen) { welt?.zu(); zu(); } if (e.key.toLowerCase() === 'm') { ton.schalten(); tonKnopf(); } });
+sprache(TEXTE[spr] ? spr : 'de');
+
+const melde = (was, w) => { if (was === 'zeige') auf(w); else if (was === 'zu') zu(); else if (was === 'fertig') sage('fertig', 0, 9000); };
+try {
+  const { baue } = await import('./welt.js'); await document.fonts?.load('700 20px Greifer');
+  const w = await baue($('#szene'), { mobil: grob || innerWidth < 700, ruhig, melde, fortschritt: (x) => { if (meldung === 'laden') { wert = x; zeigeStatus(); } } }); w.texte(() => T().ui); $('#buehne').classList.add('da'); const lauf = w.starte(); welt = w; if (new URLSearchParams(location.search).has('test')) window.welt = w; sage('hinweis'); await lauf;
+} catch (e) { console.error(e); welt = null; $('#buehne').classList.add('ohne'); sage('leer'); }

@@ -2,93 +2,86 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Javin Wittig – Werkbank</title>
-<meta name="description" content="Portfolio von Javin Wittig: zwei Projekte auf einer Werkbank. Eins darfst du sehen.">
-<meta name="theme-color" content="#16211f">
-<meta property="og:title" content="Javin Wittig – Werkbank">
-<meta property="og:description" content="Zwei Projekte auf einer Werkbank. Eins darfst du sehen.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://javin.dev/">
-<meta property="og:image" content="https://javin.dev/assets/poster.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Javin Wittig</title>
+<meta name="description" content="Portfolio von Javin Wittig, Schüler aus Neu-Ulm: Roboterhand, Exoplaneten, Hackpad, Praktika und Kanuslalom.">
+<meta name="theme-color" content="#c9ad8c">
 <link rel="canonical" href="https://javin.dev/">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/schrift/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<meta property="og:url" content="https://javin.dev/">
+<meta property="og:title" content="Javin Wittig">
+<meta property="og:description" content="Es regnet Sachen aus meinem Leben. Ein Roboterarm fängt sie auf.">
+<meta property="og:image" content="https://javin.dev/assets/bilder/poster.jpg">
+<link rel="icon" href="assets/bilder/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/schrift/greifer.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
+<script type="importmap">{"imports":{"three":"./lib/three.js?v=2","./js/arm.js":"./js/arm.js?v=2","./js/bild.js":"./js/bild.js?v=2","./js/griffe.js":"./js/griffe.js?v=2","./js/moor.js":"./js/moor.js?v=2","./js/texte.js":"./js/texte.js?v=2","./js/ton.js":"./js/ton.js?v=2","./js/welt.js":"./js/welt.js?v=2"}}</script>
 </head>
 <body>
-<div id="buehne" aria-hidden="true">
-  <img id="poster" src="assets/poster.jpg" alt="">
-  <canvas id="szene"></canvas>
-</div>
-
-<header class="kopf">
-  <a class="kopf-name" href="#start">Javin Wittig</a>
-  <nav aria-label="Navigation" data-t-label="nav">
-    <a href="#exoplaneten" data-t="navExo">Exoplaneten</a>
-    <a href="#geheim" data-t="navGeheim">Geheim</a>
-    <a href="#kontakt">GitHub</a>
-  </nav>
-  <button id="sprache" type="button" lang="en" aria-label="Switch to English">EN</button>
-</header>
+<a class="sprung" href="#lebenslauf"><span class="de">Zum Lebenslauf</span><span class="en">Skip to CV</span></a>
 
 <main>
-  <section id="start" class="akt akt-start" data-station="0">
-    <h1>Javin Wittig</h1>
-    <div class="kreppband">
-      <p class="krepp krepp-1" data-t="intro">Zwei Projekte auf der Werkbank. Eins darfst du sehen.</p>
-      <p class="krepp krepp-2" id="hinweis" data-t="hinweis">Beweg die Maus: Du hältst die Lampe.</p>
+<section class="buehne" id="buehne">
+  <h1 class="nurleser">Javin Wittig</h1>
+  <div class="bild">
+    <canvas id="szene" aria-hidden="true"></canvas>
+    <header class="kopf">
+      <nav>
+        <a href="#lebenslauf"><span class="de">Lebenslauf</span><span class="en">CV</span></a>
+        <a class="github" aria-label="GitHub" href="https://github.com/javinwittig" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+        <button type="button" id="sprache" lang="en">English</button>
+        <button type="button" id="ton" aria-pressed="false" aria-keyshortcuts="m"></button>
+      </nav>
+    </header>
+    <aside class="zettel" id="zettel" aria-live="polite" hidden></aside>
+    <div class="leiste">
+      <p id="status" role="status"></p>
+      <ul id="dinge"></ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="exoplaneten" class="akt" data-station="1">
-    <article class="zettel zettel-gelb rechts">
-      <header><span data-t="zettel">Laufzettel</span><span data-t="fuerStardance">Für Stardance</span></header>
-      <h2 data-t="exoTitel">Welche Exoplaneten könnten bewohnbar sein?</h2>
-      <p data-t="exoText">Ein Random Forest sucht bewohnbare Welten, ohne Radius und Einstrahlung zu kennen. Er sieht nur sieben andere Werte zu Stern und Planet, zum Beispiel Umlaufzeit, Masse und Sterntemperatur.</p>
-      <dl>
-        <div><dt data-t="lDaten">Daten</dt><dd data-t="vDaten">NASA-Archiv, 5.715 Planeten</dd></div>
-        <div><dt data-t="lTest">Test</dt><dd data-t="vTest">1.715 Planeten, davon 10 bewohnbar</dd></div>
-        <div><dt data-t="lGefunden">Gefunden</dt><dd data-t="vGefunden">8 von 10, dazu 17 Fehlalarme</dd></div>
-        <div><dt data-t="lWerkzeug">Werkzeug</dt><dd>Python, pandas, scikit-learn</dd></div>
-      </dl>
-      <p class="klein" data-t="exoModell">Die zehn Kugeln im Modell sind diese zehn Planeten, groß nach Radius und von innen nach außen sortiert nach Einstrahlung. Zwei sind unbemalt: Die hat das Modell übersehen.</p>
-      <p class="klein" data-t="exoLabel">„Bewohnbar“ heißt hier: 0,25- bis 1,5-mal so viel Einstrahlung wie die Erde und 0,5 bis 1,6 Erdradien.</p>
-      <footer>
-        <a href="https://javinwittig.github.io/exoplanet-habitability/" data-t="linkSeite">Projektseite ansehen</a>
-        <a href="https://github.com/javinwittig/Nasa_Exoplanet" data-t="linkCode">Code auf GitHub</a>
-        <a href="https://stardance.hackclub.com/home" data-t="linkStardance">Was ist Stardance?</a>
-      </footer>
-    </article>
-  </section>
+<section class="cv" id="lebenslauf" tabindex="-1">
 
-  <section id="geheim" class="akt" data-station="2">
-    <article class="zettel zettel-rosa links">
-      <header><span data-t="zettel">Laufzettel</span><span data-t="fuerJufo">Für Jugend forscht</span></header>
-      <h2 data-t="gTitel">Geheim.</h2>
-      <p data-t="gText">Das Projekt ist noch im Wettbewerb. Bis der vorbei ist, bleibt das Tuch drauf.</p>
-      <dl>
-        <div><dt data-t="lTitel">Titel</dt><dd><span class="balken" style="--b:8.5em"></span><span class="nur-sr" data-t="geschwaerzt">geschwärzt</span></dd></div>
-        <div><dt data-t="lThema">Thema</dt><dd><span class="balken" style="--b:11em"></span><span class="nur-sr" data-t="geschwaerzt">geschwärzt</span></dd></div>
-        <div><dt data-t="lFrei">Freigabe</dt><dd data-t="vFrei">nach dem Wettbewerb</dd></div>
-      </dl>
-      <footer>
-        <button id="lupfen" type="button" data-t="lupfen">Tuch anheben</button>
-        <span id="antwort" role="status"></span>
-      </footer>
-    </article>
-  </section>
+<div class="de">
+<h2>Lebenslauf</h2>
 
-  <section id="kontakt" class="akt akt-ende" data-station="3">
-    <h2 data-t="endeTitel">Mehr davon liegt auf GitHub.</h2>
-    <p><a class="gross" href="https://github.com/javinwittig">github.com/javinwittig</a></p>
-  </section>
+<h3>Praktika</h3>
+<article><p class="wann">August 2026</p><div><h4>SAP, Dresden</h4><p>Eine Woche Schülerpraktikum. Ich habe einen persönlichen Finanzmanager mit OpenUI5 entwickelt und damit den 1. Platz geholt. <a href="https://github.com/javinwittig/FinanzUhu">FinanzUhu auf GitHub</a></p></div><img src="assets/bilder/sap.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">November 2025<br>und November 2026</p><div><h4>Arztpraxis, Neu-Ulm</h4><p>Zwei Ferienpraktika. Im ersten habe ich im Labor mitgearbeitet, im zweiten EKGs geschrieben, Lungenfunktion und Blutdruck gemessen und Sprechstunden begleitet.</p></div><img src="assets/bilder/ekg.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">2. Halbjahr 2025</p><div><h4>Pflegeheim, Neu-Ulm</h4><p>Sozialpraktikum. Ich habe Bewohnerinnen und Bewohner betreut und bei Gottesdiensten geholfen.</p></div></article>
+<article><p class="wann">Sommer 2023</p><div><h4>ZwickRoell, Ferienprogramm</h4><p>Löten, Grundlagen der Elektronik und ein selbst gebauter Hubschrauber.</p></div><img src="assets/bilder/hubschrauber.webp" alt="" loading="lazy" width="320" height="243"></article>
+
+<h3>Wettbewerbe</h3>
+<article><p class="wann">läuft noch</p><div><h4>Jugend forscht</h4><p>Das Projekt ist geheim, bis der Wettbewerb vorbei ist.</p></div><img src="assets/bilder/kiste.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">2026</p><div><h4>Stardance Challenge, Hack Club</h4><p>Ein Random Forest sucht in Daten der NASA nach Planeten, die bewohnbar sein könnten. <a href="https://javinwittig.github.io/exoplanet-habitability/">Projektseite</a>, <a href="https://github.com/javinwittig/Nasa_Exoplanet">Code</a></p></div><img src="assets/bilder/planet.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">2025</p><div><h4>Informatik-Biber, 1. Preis</h4><p>Bundesweiter Informatikwettbewerb für Schülerinnen und Schüler.</p></div><img src="assets/bilder/biber.webp" alt="" loading="lazy" width="320" height="243"></article>
+
+</div>
+
+<div class="en">
+<h2>CV</h2>
+
+<h3>Internships</h3>
+<article><p class="wann">August 2026</p><div><h4>SAP, Dresden</h4><p>A one-week student internship. I developed a personal finance manager with OpenUI5 and won first place with it. <a href="https://github.com/javinwittig/FinanzUhu">FinanzUhu on GitHub</a></p></div><img src="assets/bilder/sap.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">November 2025<br>and November 2026</p><div><h4>Doctor’s office, Neu-Ulm</h4><p>Two holiday internships. In the first I worked in the lab. In the second I recorded ECGs, measured lung function and blood pressure and sat in on consultations.</p></div><img src="assets/bilder/ekg.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">Second term 2025</p><div><h4>Nursing home, Neu-Ulm</h4><p>Social internship. I looked after residents and helped at church services.</p></div></article>
+<article><p class="wann">Summer 2023</p><div><h4>ZwickRoell, holiday programme</h4><p>Soldering, basic electronics and a helicopter I built myself.</p></div><img src="assets/bilder/hubschrauber.webp" alt="" loading="lazy" width="320" height="243"></article>
+
+<h3>Competitions</h3>
+<article><p class="wann">still running</p><div><h4>Jugend forscht</h4><p>Germany’s science competition for young people. The project stays secret until it’s over.</p></div><img src="assets/bilder/kiste.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">2026</p><div><h4>Stardance Challenge, Hack Club</h4><p>A random forest searches NASA data for planets that could be habitable. <a href="https://javinwittig.github.io/exoplanet-habitability/">Project site</a>, <a href="https://github.com/javinwittig/Nasa_Exoplanet">code</a></p></div><img src="assets/bilder/planet.webp" alt="" loading="lazy" width="320" height="243"></article>
+<article><p class="wann">2025</p><div><h4>Informatik-Biber, first prize</h4><p>Germany’s nationwide computer science contest for school students.</p></div><img src="assets/bilder/biber.webp" alt="" loading="lazy" width="320" height="243"></article>
+
+</div>
+
+</section>
 </main>
 
-<div id="schild" hidden></div>
-<script type="module" src="js/main.js"></script>
+<footer class="fuss">
+  <p class="de">Schreib mir über <a href="https://github.com/javinwittig">GitHub</a>. Oben regnet es weiter: <a href="#buehne">zurück zum Arm</a></p>
+  <p class="en">Reach me on <a href="https://github.com/javinwittig">GitHub</a>. It’s still raining up there: <a href="#buehne">back to the arm</a></p>
+</footer>
+
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
